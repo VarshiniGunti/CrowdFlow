@@ -1,8 +1,6 @@
 # **Intent-Aware CrowdFlow**
 
-![Application Screenshot](./docs/app_screenshot.png)
-
-A predictive crowd intelligence system designed to improve navigation and reduce congestion in large-scale venues.
+A predictive navigation system for stadium crowds, helping users avoid congestion before it happens.
 
 ---
 
@@ -74,6 +72,15 @@ By combining simulation, prediction, and routing, it enables:
 
 ---
 
+## How It Works (Simplified)
+
+- The system simulates current crowd density across zones  
+- It predicts how crowds will shift in the next few minutes  
+- Based on user intent (e.g., food or exit), it computes the least congested path  
+- The route is visualized and updated dynamically  
+
+--- 
+
 ## **Tech Stack**
 
 * **Frontend**: React, Tailwind CSS, Framer Motion
@@ -142,15 +149,11 @@ docker run -p 8080:8080 -e PORT=8080 crowdflow
 ```
 
 ---
-
-## **Deployment**
-
-* **Live Application**: [Cloud Run URL Placeholder]
+## **Screenshot of MVP**
+<img width="1919" height="906" alt="Screenshot 2026-04-17 175859" src="https://github.com/user-attachments/assets/b25e01d5-d779-4531-98ec-31f98639e6f8" />
 
 ---
 
 ## **Summary**
 
 Intent-Aware CrowdFlow demonstrates how predictive systems can improve real-world navigation in crowded environments by shifting from reactive monitoring to proactive guidance.
-
----
