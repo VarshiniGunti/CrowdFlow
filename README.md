@@ -1,0 +1,156 @@
+# **Intent-Aware CrowdFlow**
+
+![Application Screenshot](./docs/app_screenshot.png)
+
+A predictive crowd intelligence system designed to improve navigation and reduce congestion in large-scale venues.
+
+---
+
+## **Context**
+
+This project was developed as part of the **Virtual Prompt Wars: Build with AI**, organized by Google for Developers in collaboration with Hack2Skill.
+
+---
+
+## **Problem Statement**
+
+Large sporting and event venues often experience severe congestion at critical points such as food stalls, restrooms, and exits.
+
+Most existing systems are reactive—they respond only after congestion has already formed. This results in inefficient movement, long queues, and a poor attendee experience.
+
+---
+
+## **Solution Overview**
+
+Intent-Aware CrowdFlow introduces a **predictive approach** to crowd management.
+
+Instead of reacting to congestion, the system:
+
+* forecasts crowd distribution based on event phases
+* enables intent-based navigation
+* guides users through less congested paths proactively
+
+This allows attendees to make better movement decisions before congestion builds up.
+
+---
+
+## **Key Features**
+
+* **Predictive Crowd Density**
+  Switch between live and forecasted crowd states to anticipate congestion
+
+* **Intent-Aware Routing**
+  Navigate efficiently based on goals such as Food, Exit, or Restroom
+
+* **Graph-Based Pathfinding**
+  Uses Dijkstra’s algorithm to compute least-congested routes
+
+* **Node-Based Route Visualization**
+  Stepwise routing across a spatial hex grid for realistic navigation
+
+* **AI Recommendation Panel**
+  Provides contextual guidance based on predicted conditions
+
+* **Minimal, Focused Interface**
+  Designed for clarity, fast decision-making, and usability
+
+---
+
+## **What Makes This Different**
+
+Most systems answer:
+
+> “Where is the crowd right now?”
+
+This system answers:
+
+> **“Where will the crowd be next?”**
+
+By combining simulation, prediction, and routing, it enables:
+
+* future-aware navigation
+* proactive crowd distribution
+* better real-time decision-making
+
+---
+
+## **Tech Stack**
+
+* **Frontend**: React, Tailwind CSS, Framer Motion
+* **Backend**: Flask (Python)
+* **Algorithms**: Graph-based routing (Dijkstra)
+* **Infrastructure**: Docker, Google Cloud Run
+
+---
+
+## **Architecture**
+
+```
+Frontend (React)
+        │
+        ▼
+Flask API
+        │
+        ├── Simulation Engine
+        ├── Prediction Engine
+        └── Routing Engine
+```
+
+The system follows a modular architecture:
+
+* **Simulation Engine** maintains real-time state
+* **Prediction Engine** forecasts future density
+* **Routing Engine** computes optimal paths
+
+---
+
+## **User Flow**
+
+1. User selects an intent (Food, Exit, Restroom)
+2. System predicts near-future crowd distribution
+3. Optimal route is computed using predicted density
+4. Route is visualized across the map
+5. AI panel provides actionable guidance
+
+---
+
+## **Running Locally**
+
+### Backend
+
+```bash
+cd backend
+pip install -r requirements.txt
+python api.py
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## **Docker / Deployment**
+
+```bash
+docker build -t crowdflow .
+docker run -p 8080:8080 -e PORT=8080 crowdflow
+```
+
+---
+
+## **Deployment**
+
+* **Live Application**: [Cloud Run URL Placeholder]
+
+---
+
+## **Summary**
+
+Intent-Aware CrowdFlow demonstrates how predictive systems can improve real-world navigation in crowded environments by shifting from reactive monitoring to proactive guidance.
+
+---
