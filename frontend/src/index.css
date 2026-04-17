@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+html, body, #root {
+  height: 100%;
+  overflow-y: auto;
+}
+
 :root {
   background-color: #0f172a;
   color: white;

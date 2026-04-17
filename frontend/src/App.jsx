@@ -63,7 +63,7 @@ function App() {
   };
 
   return (
-    <div className="flex flex-col h-screen w-screen bg-[#0f172a] text-white overflow-hidden font-sans">
+    <div className="flex flex-col min-h-screen w-screen bg-[#0f172a] text-white overflow-y-auto font-sans">
       {/* Top Header/Controls */}
       <header className="p-8 flex items-center justify-between z-20">
         <div className="flex items-center gap-4">
