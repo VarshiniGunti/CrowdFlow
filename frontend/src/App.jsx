@@ -4,7 +4,7 @@ import { MapPin, Utensils, Bath, LogOut, Activity, Eye, Play } from 'lucide-reac
 import Map from './components/Map';
 import AIRecommendation from './components/AIRecommendation';
 
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = '/api';
 
 function App() {
   const [zones, setZones] = useState([]);
