@@ -5,3 +5,4 @@ gunicorn
 requests
 pytest
 google-cloud-logging
+google-cloud-firestore

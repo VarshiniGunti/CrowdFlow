@@ -22,6 +22,15 @@ except Exception:
     # Fallback if Google Cloud logging is unavailable
     logging.basicConfig(level=logging.INFO)
 
+# Setup Google Cloud Firestore
+try:
+    from google.cloud import firestore
+    db = firestore.Client()
+    FIRESTORE_ENABLED = True
+except Exception:
+    FIRESTORE_ENABLED = False
+    app.logger.warning("Firestore not available")
+
 # Security headers
 SECURE_HEADERS = {
     'X-Content-Type-Options': 'nosniff',
@@ -134,6 +143,17 @@ def post_route():
         
         if path:
             app.logger.info(f"Route computed: start={start_id}, intent={intent}, path_length={len(path)}")
+            # Log to Firestore for analytics
+            if FIRESTORE_ENABLED:
+                try:
+                    db.collection('routes').add({
+                        'start_id': start_id,
+                        'intent': intent,
+                        'path_length': len(path),
+                        'timestamp': firestore.SERVER_TIMESTAMP
+                    })
+                except Exception as e:
+                    app.logger.warning(f"Firestore logging failed: {str(e)}")
             return jsonify({
                 "status": "success",
                 "data": {

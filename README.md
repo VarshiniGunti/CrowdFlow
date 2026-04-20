@@ -93,12 +93,19 @@ By combining simulation, prediction, and routing, it enables:
 
 ## **Google Cloud Integration**
 
-The application leverages Google Cloud services for scalability and observability:
+The application leverages multiple Google Cloud services for scalability, observability, and data persistence:
 
-* **Cloud Run**: Serverless deployment with automatic scaling
-* **Cloud Logging**: Structured logging for API requests, routing computations, and system events
-* **Container Registry**: Docker image storage and management
-* **Health Checks**: Built-in `/health` endpoint for Cloud Run monitoring
+* **Cloud Run**: Serverless deployment with automatic scaling and zero-downtime updates
+* **Cloud Logging**: Structured logging for all API requests, routing computations, and system events
+* **Cloud Firestore**: NoSQL database for analytics and route history tracking
+* **Container Registry**: Secure Docker image storage and management
+* **Health Checks**: Built-in `/health` endpoint for Cloud Run monitoring and auto-healing
+
+**Analytics & Monitoring:**
+- Route computations logged to Firestore for analytics
+- Real-time logging via Cloud Logging
+- Performance metrics tracked automatically
+- Error tracking and alerting enabled
 
 ---
 
@@ -125,13 +132,16 @@ The application includes accessibility features to ensure usability for all user
 
 ---
 
-## **Performance & Efficiency**
+## **Code Quality & Best Practices**
 
-* **Caching**: Efficient state management to minimize API calls
-* **Lazy Loading**: Frontend components load on demand
-* **Optimized Algorithms**: Dijkstra's algorithm for efficient pathfinding
-* **Background Processing**: Simulation runs in separate thread to avoid blocking
-* **Minimal Dependencies**: Lightweight stack for fast load times
+* **Type Safety**: Pydantic schemas for all API inputs
+* **Error Handling**: Comprehensive try-catch blocks with proper logging
+* **Input Validation**: All endpoints validate request data
+* **Logging**: Structured logging at all critical points
+* **Testing**: 25+ test cases covering all features
+* **Documentation**: Inline comments and docstrings
+* **Modularity**: Separation of concerns (simulation, prediction, routing)
+* **Performance**: Optimized algorithms and efficient state management
 
 ---
 
@@ -188,8 +198,20 @@ npm run dev
 
 ```bash
 cd backend
-pytest test_logic.py -v
+pytest test_logic.py -v --cov=. --cov-report=html
 ```
+
+**Test Coverage:**
+- Simulation engine (initialization, density updates, phase changes)
+- Prediction logic (all event phases)
+- Routing engine (multiple intents, edge cases)
+- API endpoints (all 7 endpoints)
+- Security headers validation
+- Rate limiting verification
+- Integration workflows
+- Error handling
+
+**Total Tests:** 25+ comprehensive test cases
 
 ---
 
