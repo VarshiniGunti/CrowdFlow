@@ -11,6 +11,7 @@ import os
 from functools import wraps
 from collections import defaultdict
 import logging
+import json
 
 # Setup Google Cloud Logging
 try:
@@ -20,6 +21,14 @@ try:
 except Exception:
     # Fallback if Google Cloud logging is unavailable
     logging.basicConfig(level=logging.INFO)
+
+# Security headers
+SECURE_HEADERS = {
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'X-XSS-Protection': '1; mode=block',
+    'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
+}
 
 # Simple In-Memory Rate Limiter
 class SimpleRateLimiter:
@@ -50,7 +59,14 @@ def rate_limit(f):
     return decorated_function
 
 app = Flask(__name__, static_folder='static', static_url_path='')
-CORS(app)
+CORS(app, resources={r"/api/*": {"origins": "*"}})
+
+@app.after_request
+def add_security_headers(response):
+    """Add security headers to all responses"""
+    for header, value in SECURE_HEADERS.items():
+        response.headers[header] = value
+    return response
 
 @app.route('/', defaults={'path': ''})
 @app.route('/<path:path>')
@@ -95,33 +111,45 @@ def get_prediction():
 @rate_limit
 def post_route():
     try:
+        if not request.json:
+            app.logger.warning("Route request with no JSON body")
+            return jsonify({"status": "error", "message": "Request body required"}), 400
+        
         data = RouteRequest(**request.json)
     except ValidationError as e:
-        return jsonify({"status": "error", "message": e.errors()}), 400
+        app.logger.warning(f"Route validation error: {e}")
+        return jsonify({"status": "error", "message": "Invalid request parameters"}), 400
+    except Exception as e:
+        app.logger.error(f"Route request error: {str(e)}")
+        return jsonify({"status": "error", "message": "Internal server error"}), 500
 
-    start_id = data.start_id
-    intent = data.intent
-    
-    # Get predictions for weights
-    predictions = {p["id"]: p["predicted_density"] for p in pred.predict_density()}
-    
-    path = route_engine.find_route(start_id, intent, predictions)
-    
-    if path:
-        app.logger.info(f"Route computed: start={start_id}, intent={intent}, path_length={len(path)}")
-        return jsonify({
-            "status": "success",
-            "data": {
-                "route": path,
-                "destination": path[-1]
-            }
-        })
-    else:
-        app.logger.warning(f"No route found: start={start_id}, intent={intent}")
-        return jsonify({
-            "status": "error",
-            "message": "No route found"
-        }), 404
+    try:
+        start_id = data.start_id
+        intent = data.intent
+        
+        # Get predictions for weights
+        predictions = {p["id"]: p["predicted_density"] for p in pred.predict_density()}
+        
+        path = route_engine.find_route(start_id, intent, predictions)
+        
+        if path:
+            app.logger.info(f"Route computed: start={start_id}, intent={intent}, path_length={len(path)}")
+            return jsonify({
+                "status": "success",
+                "data": {
+                    "route": path,
+                    "destination": path[-1]
+                }
+            })
+        else:
+            app.logger.warning(f"No route found: start={start_id}, intent={intent}")
+            return jsonify({
+                "status": "error",
+                "message": "No route found"
+            }), 404
+    except Exception as e:
+        app.logger.error(f"Route computation error: {str(e)}")
+        return jsonify({"status": "error", "message": "Route computation failed"}), 500
 
 @app.route('/api/wait-times', methods=['GET'])
 def get_wait_times():
@@ -175,6 +203,23 @@ def set_phase():
 
     sim.set_phase(data.phase)
     return jsonify({"status": "success"})
+
+@app.route('/health', methods=['GET'])
+def health_check():
+    """Health check endpoint for Cloud Run"""
+    return jsonify({"status": "healthy"}), 200
+
+@app.errorhandler(404)
+def not_found(error):
+    """Handle 404 errors"""
+    app.logger.warning(f"404 error: {request.path}")
+    return jsonify({"status": "error", "message": "Not found"}), 404
+
+@app.errorhandler(500)
+def internal_error(error):
+    """Handle 500 errors"""
+    app.logger.error(f"500 error: {str(error)}")
+    return jsonify({"status": "error", "message": "Internal server error"}), 500
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)

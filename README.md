@@ -98,6 +98,17 @@ The application leverages Google Cloud services for scalability and observabilit
 * **Cloud Run**: Serverless deployment with automatic scaling
 * **Cloud Logging**: Structured logging for API requests, routing computations, and system events
 * **Container Registry**: Docker image storage and management
+* **Health Checks**: Built-in `/health` endpoint for Cloud Run monitoring
+
+---
+
+## **Security Features**
+
+* **Rate Limiting**: Request throttling (30 req/min per IP) to prevent abuse
+* **Input Validation**: Pydantic schemas for all API inputs
+* **Security Headers**: X-Content-Type-Options, X-Frame-Options, X-XSS-Protection, HSTS
+* **Error Handling**: Comprehensive error handling with proper HTTP status codes
+* **CORS Configuration**: Restricted cross-origin resource sharing
 
 ---
 
@@ -110,6 +121,17 @@ The application includes accessibility features to ensure usability for all user
 * **Grid Structure**: Proper semantic HTML with grid roles for assistive technology
 * **Color Contrast**: High contrast colors for visual clarity
 * **Responsive Design**: Fully responsive layout across devices
+* **Error Messages**: Clear, accessible error feedback
+
+---
+
+## **Performance & Efficiency**
+
+* **Caching**: Efficient state management to minimize API calls
+* **Lazy Loading**: Frontend components load on demand
+* **Optimized Algorithms**: Dijkstra's algorithm for efficient pathfinding
+* **Background Processing**: Simulation runs in separate thread to avoid blocking
+* **Minimal Dependencies**: Lightweight stack for fast load times
 
 ---
 
@@ -161,6 +183,27 @@ cd frontend
 npm install
 npm run dev
 ```
+
+### Testing
+
+```bash
+cd backend
+pytest test_logic.py -v
+```
+
+---
+
+## **API Endpoints**
+
+| Endpoint | Method | Purpose |
+|----------|--------|---------|
+| `/api/density` | GET | Get current crowd density |
+| `/api/prediction` | GET | Get predicted crowd density |
+| `/api/route` | POST | Compute optimal route |
+| `/api/wait-times` | GET | Get wait times for facilities |
+| `/api/ai-recommendation` | POST | Get AI guidance |
+| `/api/event-phase` | POST | Set event phase |
+| `/health` | GET | Health check |
 
 ---
 

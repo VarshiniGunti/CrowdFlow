@@ -29,6 +29,7 @@ function App() {
       setRecommendation(recRes.data.data);
     } catch (error) {
       console.error('Error fetching data:', error);
+      app.logger?.error(`Data fetch failed: ${error.message}`);
     }
   };
 
