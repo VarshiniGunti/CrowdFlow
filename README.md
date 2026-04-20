@@ -87,6 +87,29 @@ By combining simulation, prediction, and routing, it enables:
 * **Backend**: Flask (Python)
 * **Algorithms**: Graph-based routing (Dijkstra)
 * **Infrastructure**: Docker, Google Cloud Run
+* **Observability**: Google Cloud Logging
+
+---
+
+## **Google Cloud Integration**
+
+The application leverages Google Cloud services for scalability and observability:
+
+* **Cloud Run**: Serverless deployment with automatic scaling
+* **Cloud Logging**: Structured logging for API requests, routing computations, and system events
+* **Container Registry**: Docker image storage and management
+
+---
+
+## **Accessibility**
+
+The application includes accessibility features to ensure usability for all users:
+
+* **Keyboard Navigation**: All zones are keyboard-accessible with Enter/Space key support
+* **ARIA Labels**: Semantic roles and descriptive labels for screen readers
+* **Grid Structure**: Proper semantic HTML with grid roles for assistive technology
+* **Color Contrast**: High contrast colors for visual clarity
+* **Responsive Design**: Fully responsive layout across devices
 
 ---
 

@@ -10,6 +10,16 @@ import time
 import os
 from functools import wraps
 from collections import defaultdict
+import logging
+
+# Setup Google Cloud Logging
+try:
+    from google.cloud import logging as cloud_logging
+    client = cloud_logging.Client()
+    client.setup_logging()
+except Exception:
+    # Fallback if Google Cloud logging is unavailable
+    logging.basicConfig(level=logging.INFO)
 
 # Simple In-Memory Rate Limiter
 class SimpleRateLimiter:
@@ -65,6 +75,7 @@ sim_thread.start()
 
 @app.route('/api/density', methods=['GET'])
 def get_density():
+    app.logger.info("API request: /api/density")
     return jsonify({
         "status": "success",
         "data": sim.get_state(),
@@ -73,6 +84,7 @@ def get_density():
 
 @app.route('/api/prediction', methods=['GET'])
 def get_prediction():
+    app.logger.info("API request: /api/prediction")
     predictions = pred.predict_density()
     return jsonify({
         "status": "success",
@@ -96,6 +108,7 @@ def post_route():
     path = route_engine.find_route(start_id, intent, predictions)
     
     if path:
+        app.logger.info(f"Route computed: start={start_id}, intent={intent}, path_length={len(path)}")
         return jsonify({
             "status": "success",
             "data": {
@@ -104,6 +117,7 @@ def post_route():
             }
         })
     else:
+        app.logger.warning(f"No route found: start={start_id}, intent={intent}")
         return jsonify({
             "status": "error",
             "message": "No route found"

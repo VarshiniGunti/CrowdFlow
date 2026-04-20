@@ -4,3 +4,4 @@ pydantic
 gunicorn
 requests
 pytest
+google-cloud-logging

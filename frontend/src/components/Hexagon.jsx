@@ -12,6 +12,10 @@ const Hexagon = ({ id, name, type, density, isPredicted, isSelected, isRoute, st
 
     return (
         <div
+            data-hex-id={id}
+            role="gridcell"
+            tabIndex={0}
+            aria-label={`Zone ${id}: ${name || type}, Density ${Math.round(density)}%`}
             className={`relative w-24 h-28 cursor-pointer transition-all duration-700 transform
         ${isPredicted ? 'predictive-state' : ''}
         ${isHighDensity && isPredicted ? 'animate-pulse-density' : ''}
@@ -19,6 +23,12 @@ const Hexagon = ({ id, name, type, density, isPredicted, isSelected, isRoute, st
         ${isRoute ? 'z-10' : ''}
       `}
             onClick={() => onClick(id)}
+            onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onClick(id);
+                }
+            }}
             style={{
                 clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
                 backgroundColor: color,

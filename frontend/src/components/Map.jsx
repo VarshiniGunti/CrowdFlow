@@ -24,7 +24,7 @@ const Map = ({ zones, predictions, isPredicted, selectedZone, onZoneClick, route
     }, [displayZones, isPredicted]);
 
     return (
-        <div ref={containerRef} className="relative flex-1 flex items-center justify-center overflow-auto p-12">
+        <div ref={containerRef} className="relative flex-1 flex items-center justify-center overflow-auto p-12" role="grid" aria-label="Stadium heatmap grid">
             <div className="grid grid-cols-5 gap-y-4 gap-x-2">
                 {displayZones.map((zone, index) => {
                     const originalZone = zones.find(z => z.id === zone.id);
